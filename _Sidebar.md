@@ -16,7 +16,6 @@
 * [[Updating a NetInstall]]
 
 ### Further Resources
-* [[El Capitan Notes]]
 * [[Community Provided Scripts]]
 * [[DeployStudio Alternative Scripts]]
 * [[External Resources]]
