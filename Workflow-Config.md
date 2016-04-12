@@ -1,5 +1,34 @@
 Imagr supports multiple workflows - these workflows consist of components like an image, packages and scripts. The ``serverurl`` key points to your workflow configuration, referenced in the documentation as ``imagr_config.plist``. This plist can be named anything but needs to match your ``serverurl`` key from ``com.grahamgilbert.Imagr.plist``. The majority of the options should be obvious (sample located below).
 
+## Table of Contents
+
+- [Component Ordering](#component-ordering)
+- [Configuration Plist Validation](#configuration-plist-validation)
+- [Root level](#root)
+  - [Password](#password)
+  - [Autorun](#autorun)
+  - [Default Workflow](#default-workflow)
+- [Workflow level](#workflow)
+  - [Restart Action](#restart-action)
+  - [Hidden](#hidden)
+  - [Startup Disk](#startup-disk)
+- [Component level](#component)
+  - [Images](#images)
+  - [Included Workflow](#included-workflow)
+    - [Scripted included workflows](#scripted-included-workflows)
+  - [Packages](#packages)
+  - [Computer Name](#computer-name)
+  - [Localization](#localization)
+  - [Scripts](#scripts)
+    - [Method 1: Embed Script](#method-1-embed-script)
+    - [Method 2: Script URL](#method-2-script-url)
+  - [Erase Volume](#erase-volume)
+  - [Partition](#partition)
+- [Sample imagr_config.plist](#sample-imagr_configplist)
+
+
+<!-- end toc -->
+
 #### Component Ordering
 
 Imagr will respect the order you put your components in, and will perform the tasks sequentially. There are situations where you may not realise the implications of this, for example the following order will result in the computer name not being set because the image task will erase the disk after the naming script has been copied to the target volume:
@@ -30,6 +59,11 @@ $ ./validateplist http://192.168.33.10/imagr_config.plist
 ```
 
 
+## Root
+
+The following deals with Root level configuration settings.
+
+
 #### Password
 
 The password is a SHA hash - designed to stop customers from accidentally imaging their computers, not to keep the crown jewels safe! To generate one:
@@ -39,6 +73,39 @@ $ python -c 'import hashlib; print hashlib.sha512("YOURPASSWORDHERE").hexdigest(
 ```
 
 As of Imagr 1.0.0, the password is no longer required.  Leaving the password key out of the configuration will bypass the login screen entirely.  This may allow users to re-image their own machines, so be careful.
+
+#### Autorun
+
+Imagr has the ability to automatically execute a workflow without user interaction.  When Imagr launches and the `autorun` property is set, a 30s countdown begins.  Once the timer expires, the workflow specified in the property is executed.
+
+```xml
+<key>autorun</key>
+<string>Munki_10103</string>
+```
+
+If a password is set, the countdown will only begin once a user has logged in.  Users may click the Cancel button and choose a different workflow to execute.
+
+The value *must* match the name of one of the workflows or validation will fail.
+
+
+#### Default Workflow
+
+By default, Imagr displays the configured workflows in the order in which they were defined.  The first workflow in the configuration file is automatically chosen in the "Choose Workflow" dropdown box.
+
+The ``default_workflow`` key allows you to override this behaviour.
+
+``` xml
+<key>default_workflow</key>
+<string>Munki_10103</string>
+```
+
+The value *must* match the name of one of the workflows or validation will fail.  This setting only affects the UI.
+
+
+
+## Workflow
+
+The following section details with workflow level configuration settings.
 
 #### Restart Action
 
@@ -53,6 +120,15 @@ Each workflow can have a ``restart_action`` defined. If no ``restart_action`` is
 <string>restart</string>
 ```
 
+#### Hidden
+
+By default, all workflows are included in the dropdown. If you have workflows that are only to be used within another workflow as an included workflow component, you should make them as hidden. Defaults to ``false``. 
+
+``` xml
+<key>hidden</key>
+<true/>
+```
+
 #### Startup Disk
 
 By default, Imagr will bless the target volume to set it as the startup volume. This is usually desirable, but in some cases you will want to not do this (for example, when using [createOSXinstallPkg](https://github.com/munki/createOSXinstallPkg)). To avoid this, use the following in your workflow:
@@ -60,6 +136,24 @@ By default, Imagr will bless the target volume to set it as the startup volume. 
 ``` xml
 <key>bless_target</key>
 <false/>
+```
+
+## Component
+
+The following section deals with Imagr components and their settings.
+
+
+#### Images
+
+Disk Images are mounted over HTTP & then restored via Apple Software Restore (ASR) to the target volume, as such any images added will need to be scanned for restore beforehand.
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>image</string>
+    <key>url</key>
+    <string>http://192.168.178.135/osx_custom_150410-10.10.3-14D131.hfs.dmg</string>
+</dict>
 ```
 
 #### Included Workflow
@@ -92,28 +186,6 @@ if model.startswith("VMware"):
 else:
     print 'ImagrIncludedWorkflow: no_vmware_tools'</string>
     </dict>
-</dict>
-```
-
-#### Hidden
-
-By default, all workflows are included in the dropdown. If you have workflows that are only to be used within another workflow as an included workflow component, you should make them as hidden. Defaults to ``false``. 
-
-``` xml
-<key>hidden</key>
-<true/>
-```
-
-#### Disk Images
-
-Disk Images are mounted over HTTP & then restored via Apple Software Restore (ASR) to the target volume, as such any images added will need to be scanned for restore beforehand.
-
-``` xml
-<dict>
-    <key>type</key>
-    <string>image</string>
-    <key>url</key>
-    <string>http://192.168.178.135/osx_custom_150410-10.10.3-14D131.hfs.dmg</string>
 </dict>
 ```
 
@@ -225,7 +297,7 @@ Example configuration:
 
 Scripts can be utilized with Imagr two ways: 
 
-**Method 1: Embed Script** 
+##### Method 1: Embed Script
 
 ``` xml
 <dict>
@@ -244,7 +316,7 @@ Any non-xml safe characters will need to be encoded. The following variables are
 * ``{{serial_number}}`` - access to the machine's serial number
 * ``{{machine_model}}`` - access to the machine's model
 
-**Method 2: Script URL**
+##### Method 2: Script URL
 
 ``` xml
 <dict>
@@ -326,35 +398,10 @@ The target parent disk of the target volume can be repartitioned with a new set 
 </dict>
 ```
 
-#### Default Workflow
-
-By default, Imagr displays the configured workflows in the order in which they were defined.  The first workflow in the configuration file is automatically chosen in the "Choose Workflow" dropdown box.
-
-The ``default_workflow`` key allows you to override this behaviour.
-
-``` xml
-<key>default_workflow</key>
-<string>Munki_10103</string>
-```
-
-The value *must* match the name of one of the workflows or validation will fail.  This setting only affects the UI.
-
-#### Autorun
-
-Imagr has the ability to automatically execute a workflow without user interaction.  When Imagr launches and the `autorun` property is set, a 30s countdown begins.  Once the timer expires, the workflow specified in the property is executed.
-
-```xml
-<key>autorun</key>
-<string>Munki_10103</string>
-```
-
-If a password is set, the countdown will only begin once a user has logged in.  Users may click the Cancel button and choose a different workflow to execute.
-
-The value *must* match the name of one of the workflows or validation will fail.
 
 ---
 
-Sample ``imagr_config.plist``:
+#### Sample ``imagr_config.plist``:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
