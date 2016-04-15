@@ -193,6 +193,8 @@ else:
 
 Packages can be installed at first boot (the default -- ``<true/>``) or during a Imagr workflow run. Modify the ``first_boot`` key to install packages during the Imagr runtime. You can specify a flat package or a bundle style package that is in a disk image.
 
+NOTE: You should avoid using packages created with [first-boot-pkg](https://github.com/grahamgilbert/first-boot-pkg). See [Issue 131](https://github.com/grahamgilbert/imagr/issues/131) for more information. 
+
 ``` xml
 <dict>
     <key>type</key>
