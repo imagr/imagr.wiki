@@ -145,7 +145,7 @@ The following section deals with Imagr components and their settings.
 
 #### Images
 
-Disk Images are mounted over HTTP & then restored via Apple Software Restore (ASR) to the target volume, as such any images added will need to be scanned for restore beforehand.
+Disk Images are mounted over HTTP & then restored via Apple Software Restore (ASR) to the target volume, as such any images added will need to be scanned for restore beforehand. Verification of the restored image is optional, and defaults to true (feature not yet released, only available in development version).
 
 ``` xml
 <dict>
@@ -153,6 +153,8 @@ Disk Images are mounted over HTTP & then restored via Apple Software Restore (AS
     <string>image</string>
     <key>url</key>
     <string>http://192.168.178.135/osx_custom_150410-10.10.3-14D131.hfs.dmg</string>
+    <key>verify</key>
+    <true/>
 </dict>
 ```
 
