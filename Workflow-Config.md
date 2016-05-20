@@ -102,6 +102,17 @@ The ``default_workflow`` key allows you to override this behaviour.
 The value *must* match the name of one of the workflows or validation will fail.  This setting only affects the UI.
 
 
+#### Background Image
+
+A custom background image can be specified:
+
+```xml
+<key>background_image</key>
+<string>http://192.168.33.10/Imagr.jpg</string>
+```
+
+Imagr appends the nbi's OS version and build as a query string to the URL, as well as the screen's dimensions and aspect ratio, in case you want to return a customized image. For example: `Imagr.jpg?osver=10.11.5&osbuild=15F34&w=2560&h=1440&a=16-9`.
+
 
 ## Workflow
 
