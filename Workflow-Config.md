@@ -1,4 +1,4 @@
-Imagr supports multiple workflows - these workflows consist of components like an image, packages and scripts. The ``serverurl`` key points to your workflow configuration, referenced in the documentation as ``imagr_config.plist``. This plist can be named anything but needs to match your ``serverurl`` key from ``com.grahamgilbert.Imagr.plist``. The majority of the options should be obvious (sample located below).
+Imagr supports multiple workflows - these workflows consist of components like the image to restore, packages, and scripts. The ``serverurl`` key points to your workflow configuration, referenced in the documentation as ``imagr_config.plist``. This plist can be named anything but needs to match your ``serverurl`` key from ``com.grahamgilbert.Imagr.plist``. The majority of the options should be straightforward (sample located at the bottom).
 
 ## Table of Contents
 
@@ -31,18 +31,18 @@ Imagr supports multiple workflows - these workflows consist of components like a
 
 #### Component Ordering
 
-Imagr will respect the order you put your components in, and will perform the tasks sequentially. There are situations where you may not realise the implications of this, for example the following order will result in the computer name not being set because the image task will erase the disk after the naming script has been copied to the target volume:
+Imagr will respect the order you put your components in, and will perform the tasks sequentially. Keep in mind that therefore you need to arrange components in the following order to result in the computer name being set properly, because the image task will erase the disk before the naming script will be copied to the target volume:
 
 ``` xml
-<dict>
-    <key>type</key>
-    <string>computer_name</string>
-</dict>
 <dict>
     <key>type</key>
     <string>image</string>
     <key>url</key>
     <string>http://192.168.178.135/osx_custom_150410-10.10.3-14D131.hfs.dmg</string>
+</dict>
+<dict>
+    <key>type</key>
+    <string>computer_name</string>
 </dict>
 ```
 
@@ -111,7 +111,7 @@ A custom background image can be specified:
 <string>http://192.168.33.10/Imagr.jpg</string>
 ```
 
-Imagr appends the nbi's OS version and build as a query string to the URL, as well as the screen's dimensions and aspect ratio, in case you want to return a customized image. For example: `Imagr.jpg?osver=10.11.5&osbuild=15F34&w=2560&h=1440&a=16-9` (feature not yet released, only available in development version).
+In a development version which has not been released, Imagr can append the nbi's OS version and build as a query string to the URL, as well as the screen's dimensions and aspect ratio, in case you want to return a customized image. For example: `Imagr.jpg?osver=10.11.5&osbuild=15F34&w=2560&h=1440&a=16-9`.
 
 
 ## Workflow
@@ -156,7 +156,7 @@ The following section deals with Imagr components and their settings.
 
 #### Images
 
-Disk Images are mounted over HTTP & then restored via Apple Software Restore (ASR) to the target volume, as such any images added will need to be scanned for restore beforehand. Verification of the restored image is optional, and defaults to true (feature not yet released, only available in development version).
+Disk Images to restore are mounted over HTTP & then restored via Apple Software Restore (asr) to the target volume, and as such any images added will need to be scanned for restore beforehand. Verification of the restored image defaults to true. The option to disable verification is available in an unreleased version, there is an example of that key below.
 
 ``` xml
 <dict>
@@ -170,7 +170,7 @@ Disk Images are mounted over HTTP & then restored via Apple Software Restore (AS
 ```
 
 #### Included Workflow
-It is possible to chain workflows together using the ``included_workflow`` type. Many environments will have more than one workflow but will also have a need for custom packages/scripts. Instead of duplicating large chunks of data in your Workflow Config you are able to create "sub-workflows" that you might wish to include in multiple workflows. *WARNING* There is no checking for loops
+It is possible to chain workflows together using the ``included_workflow`` type. Many environments will have more than one workflow but will also have a need for custom packages/scripts. Instead of duplicating large chunks of data in your Workflow Config, you are able to create "sub-workflows" that you might wish to include in multiple workflows. *WARNING* There is no checking for loops
 ``` xml
 <dict>
   <key>type</key>
@@ -182,7 +182,7 @@ It is possible to chain workflows together using the ``included_workflow`` type.
 
 ##### Scripted included workflows
 
-From Imagr 1.0.0, you can determine the included workflow by using the output of a script. Imagr will run the script and will only select an included workflow if:
+As of Imagr 1.0.0, you can determine the included workflow by using the output of a script. Imagr will run the script and will only select an included workflow if:
 
 * The script exits with a 0 exit code
 * The script's stdout matches the name of a workflow prepended with ``ImagrIncludedWorkflow: `` (including the space between the : and the name of the workflow)
@@ -204,7 +204,7 @@ else:
 
 #### Packages
 
-Packages can be installed at first boot (the default -- ``<true/>``) or during a Imagr workflow run. Modify the ``first_boot`` key to install packages during the Imagr runtime. You can specify a flat package or a bundle style package that is in a disk image.
+Packages included in the workflow are installed at first boot by default. Set the ``first_boot`` key to ``false/`` install packages during the Imagr runtime. You can specify flat packages or bundle style packages that are in a disk image.
 
 NOTE: You should avoid using packages created with [first-boot-pkg](https://github.com/grahamgilbert/first-boot-pkg). See [Issue 131](https://github.com/grahamgilbert/imagr/issues/131) for more information. 
 
@@ -239,7 +239,7 @@ Extra HTTP headers can be specified for flat packages (added in 0.0.5):
 
 #### Computer Name
 
-You can choose to set the name of your target machine in Imagr. Using the below component will result in a text field being displayed in which your desired name can be set. If no other modifiers are used, the existing HostName of the mounted volume will be the default (blank if none exists).
+You can choose to set the computer name of the machine you restore with Imagr. (This means [all three names](https://github.com/grahamgilbert/imagr/blob/master/Imagr/Resources/set_computer_name.sh), Bonjour, Apple Remote Desktop, and internal hostname.) Using the below component will result in a text field being displayed in which your desired name can be manually entered during the workflow Imagr runs. If no other modifiers are used, the existing HostName of the mounted volume (which would mean the netboot set you're booted from) will be the default value used (or blank if none exists).
 
 ``` xml
 <dict>
@@ -247,7 +247,7 @@ You can choose to set the name of your target machine in Imagr. Using the below 
     <string>computer_name</string>
 </dict>
 ```
-Adding the ``use_serial`` key will use the Mac's serial number as the default:
+Adding the ``use_serial`` key will use the Mac's serial number as a default for the name:
 
 ``` xml
 <dict>
@@ -258,7 +258,7 @@ Adding the ``use_serial`` key will use the Mac's serial number as the default:
 </dict>
 ```
 
-Adding the ``auto`` key will use the default name (either existing or serial) without allowing override:
+Adding the ``auto`` key will use the default name (either existing or serial) without allowing it to be overridden during the workflow:
 
 ``` xml
 <dict>
@@ -281,7 +281,7 @@ Imagr supports setting the following items (as of 1.0.3):
 * Locale (currency, date format etc)
 * Timezone
 
-To generate possible values for these, you can use the included ``get_locale`` tool.
+To generate possible values for these, you can use the included ``get_locale`` tool, consult the [SACountry.plist](https://github.com/grahamgilbert/imagr/blob/master/get_locale#L22) on your Mac to verify what is the correct code for the desired localization.
 
 ``` bash
 $ ./get_locale gb
