@@ -362,6 +362,9 @@ When using a URL, you can pass additional HTTP headers (added in 0.0.5):
 </dict>
 ```
 
+Scripts can output progress information by writing to stdout. First boot scripts will output to the first boot log window, and you can add color to the output by prepending lines with `%{ color=red }` (see [NSColor()](https://developer.apple.com/library/mac/documentation/Cocoa/Reference/ApplicationKit/Classes/NSColor_Class/#//apple_ref/doc/uid/20000353-SW4) for a list of available colors). Scripts that run during a workflow display their last line of output below the progress bar.
+
+
 #### Erase Volume 
 
 The target volume can be erased beforehand. You can optionally assign a new name (default -- ``Macintosh HD``) and format the target volume (default -- ``Journaled HFS+``):
