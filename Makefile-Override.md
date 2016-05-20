@@ -12,6 +12,7 @@ The included [``Makefile``](https://github.com/grahamgilbert/imagr/blob/master/M
 * ``VALIDATE`` - Validates your Imagr Configuration plist for formatting issues.
 * ``INDEX`` - Configures NBImageInfo.plist with an Index value. Override this if you already have hosted NBIs.
 * ``SYSLOG`` - Configures logging to a remote syslog server.  Transport options are ``UDP`` or ``TCP``, facility must be lower case.
+* ``DMGPATH`` - A path to a local copy of the Imagr release DMG.
 
 ``` bash
 # Defaults
@@ -26,6 +27,7 @@ FOUNDATIONPLISTURL=https://raw.githubusercontent.com/munki/munki/master/code/cli
 INDEX="5001"
 VALIDATE=True
 SYSLOG=none
+DMGPATH=none
 ```
 
 Sample ``config.mk``:
@@ -39,4 +41,5 @@ ARGS=--enable-nbi --add-python --default # Enable Netboot set, include python, s
 BUILD=Testing
 INDEX="5555"
 SYSLOG="syslog://10.10.0.134:514/?transport=UDP&facility=local7"
+DMGPATH="/Users/my_user/Downloads/Imagr.dmg"
 ```
