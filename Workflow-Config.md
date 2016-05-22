@@ -12,6 +12,7 @@ Imagr supports multiple workflows - these workflows consist of components like t
   - [Restart Action](#restart-action)
   - [Hidden](#hidden)
   - [Startup Disk](#startup-disk)
+  - [Background Image](#background-image)
 - [Component level](#component)
   - [Images](#images)
   - [Included Workflow](#included-workflow)
@@ -111,7 +112,7 @@ A custom background image can be specified:
 <string>http://192.168.33.10/Imagr.jpg</string>
 ```
 
-In a development version which has not been released, Imagr can append the nbi's OS version and build as a query string to the URL, as well as the screen's dimensions and aspect ratio, in case you want to return a customized image. For example: `Imagr.jpg?osver=10.11.5&osbuild=15F34&w=2560&h=1440&a=16-9`.
+In a **development version** which has not been released, Imagr can append the nbi's OS version and build as a query string to the URL, as well as the screen's dimensions and aspect ratio, in case you want to return a customized image. For example: `Imagr.jpg?osver=10.11.5&osbuild=15F34&w=2560&h=1440&a=16-9`.
 
 
 ## Workflow
