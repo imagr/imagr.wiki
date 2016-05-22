@@ -19,3 +19,4 @@
 * [[Community Provided Scripts]]
 * [[DeployStudio Alternative Scripts]]
 * [[External Resources]]
+* [[Troubleshooting]]
