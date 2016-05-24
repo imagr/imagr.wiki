@@ -114,6 +114,8 @@ A custom background image can be specified:
 
 In a **development version** which has not been released, Imagr can append the nbi's OS version and build as a query string to the URL, as well as the screen's dimensions and aspect ratio, in case you want to return a customized image. For example: `Imagr.jpg?osver=10.11.5&osbuild=15F34&w=2560&h=1440&a=16-9`.
 
+The background window is automatically displayed unless Imagr is running from the Finder. You can control it by changing the `background_window` setting in the [[App-Config]], possible values are `never`, `always`, and `auto` (the default).
+
 
 ## Workflow
 
