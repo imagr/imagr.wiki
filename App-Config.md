@@ -21,4 +21,4 @@ The contents of the workflow configuration, ``imagr_config.plist``, can be found
 
 To configure a reporting server, see the [[Reporting]] section.
 
-To modify the default background image setting, see the [[Background Image|Workflow-Config##background-image]] section.
+To modify the default background image setting, see the [[Background Image|Workflow-Config#background-image]] section.
