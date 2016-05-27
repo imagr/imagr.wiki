@@ -15,7 +15,7 @@
 * [[Manual Creation]]
 * [[Updating a NetInstall]]
 
-## External Drive
+### External Drive
 * [[Creating an External Drive]]
 
 ### Further Resources
