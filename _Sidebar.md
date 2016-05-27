@@ -15,6 +15,9 @@
 * [[Manual Creation]]
 * [[Updating a NetInstall]]
 
+## External Drive
+* [[Creating an External Drive]]
+
 ### Further Resources
 * [[Community Provided Scripts]]
 * [[DeployStudio Alternative Scripts]]
