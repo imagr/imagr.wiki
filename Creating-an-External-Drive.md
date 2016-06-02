@@ -31,25 +31,25 @@ AutoImagrNBI is an **external** project please make sure and view the the [lates
 
 1. When you open AutoImagrNBI you will want to select an OS. This should be a clean restorable dmg, like something from [AutoDMG](https://github.com/MagerValp/AutoDMG).
   
-  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/AutoImagrNBI-01.png]]
+  [[https://github.com/grahamgilbert/imagr/blob/master/img/AutoImagrNBI-01.png]]
 
 1. Now you will want to either Download or manually select your Imagr.app.
   
-  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/AutoImagrNBI-02.png]]
+  [[https://github.com/grahamgilbert/imagr/blob/master/img/AutoImagrNBI-02.png]]
 
 1. Now you need to input a local path to your imagr_config.plist. IE: `file:///Users/Shared/imagr/imagr_config.plist`. Once your URL has been typed make sure and click "enter". 
   
   **Note:** This path can be relative to the external boot drive or an absolute path can be used. It is best to use absolute paths when possible.
   
-  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/AutoImagrNBI-03.png]]
+  [[https://github.com/grahamgilbert/imagr/blob/master/img/AutoImagrNBI-03.png]]
 
 1. Click on the "Options" button in the lower left corner and navigate to the "Advanced" tab. Make sure the "Create A Restorable DMG" checkbox is enabled.
   
-  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/AutoImagrNBI-04.png]]
+  [[https://github.com/grahamgilbert/imagr/blob/master/img/AutoImagrNBI-04.png]]
 
 1. All other settings are optional, modify to your taste. Click the "Build" button to start the creation process. You will need to enter your administrative credentials in the following popup.
   
-  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/AutoImagrNBI-05.png]]
+  [[https://github.com/grahamgilbert/imagr/blob/master/img/AutoImagrNBI-05.png]]
 
 1. When your build is complete your "NetBoot.restorable.dmg" file can be restored to a external drive via Disk Utility or via the `asr` command line tool.
 
@@ -85,37 +85,37 @@ NBICreator is an **external** project please make sure and view the the [latest 
 
 1. Select your source. 
 
-  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-01.png]]
+  [[https://github.com/grahamgilbert/imagr/blob/master/img/NBICreator-01.png]]
 
 1. Under the "General" sub-menu, change the name of your NBI to "external_drive". We do this so we don't accidentally upload this NBI to a NetBoot server.
 
-  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-02.png]]
+  [[https://github.com/grahamgilbert/imagr/blob/master/img/NBICreator-02.png]]
 
 1. Under the "Templates" drop-down select "Save As...", or make a new template if you have already created templates before.
 
-  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-03.png]]
+  [[https://github.com/grahamgilbert/imagr/blob/master/img/NBICreator-03.png]]
 
 1. Name your template.
 
-  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-04.png]]
+  [[https://github.com/grahamgilbert/imagr/blob/master/img/NBICreator-04.png]]
 
 1. Under the "Debug" sub-menu, it is recommended to enable the "Make NetInstall images Read/Write" option and the "Include Console.app".
 
-  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-05.png]]
+  [[https://github.com/grahamgilbert/imagr/blob/master/img/NBICreator-05.png]]
 
 1. Under the "Imagr" sub-menu make sure and add your "Configuration URL". An example URL could be `file:///Volumes/Image%20Volume/imagr/imagr_config.plist`. This menu will also allow you to choose your Imagr version.
 
   **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image Volume" when booted from the drive. At this time, NBICreator has beta support for `file:///` type urls located [here](https://github.com/NBICreator/NBICreator/pull/21#issuecomment-210326391).
 
-  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-06.png]]
+  [[https://github.com/grahamgilbert/imagr/blob/master/img/NBICreator-06.png]]
 
 1. Under the "Post-Workflow" sub-menu you should select your external drive and rename it to `Image Volume`.
 
-  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-07.png]]
+  [[https://github.com/grahamgilbert/imagr/blob/master/img/NBICreator-07.png]]
 
 1. All other settings are optional, modify to your taste. Click the "Build" button to start the creation process. NBICreator will make a valid NetInstall NBI and make your external drive bootable by restoring the NetInstall set. 
 
-  [[https://github.com/clburlison/imagr/blob/allow_local_files/img/NBICreator-08.png]]
+  [[https://github.com/grahamgilbert/imagr/blob/master/img/NBICreator-08.png]]
 
 1. Copy necessary files to your external drive to make your drive self contained. Your external drive might look like below: 
 
