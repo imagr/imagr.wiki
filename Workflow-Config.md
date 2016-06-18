@@ -209,8 +209,6 @@ else:
 
 Packages included in the workflow are installed at first boot by default. Set the ``first_boot`` key to ``false/`` install packages during the Imagr runtime. You can specify flat packages or bundle style packages that are in a disk image.
 
-NOTE: You should avoid using packages created with [first-boot-pkg](https://github.com/grahamgilbert/first-boot-pkg). See [Issue 131](https://github.com/grahamgilbert/imagr/issues/131) for more information. 
-
 ``` xml
 <dict>
     <key>type</key>
