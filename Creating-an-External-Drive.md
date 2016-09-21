@@ -79,7 +79,7 @@ AutoImagrNBI is an **external** project please make sure and view the the [lates
 
 NBICreator is an **external** project please make sure and view the the [latest docs](https://github.com/NBICreator/NBICreator/wiki) if you run into issues. 
 
-1. Download [NBICreator](https://github.com/NBICreator/NBICreator/releases/latest). You'll want a BETA version that supports the file:/// url [here](https://github.com/NBICreator/NBICreator/pull/21#issuecomment-210326391).
+1. Download [NBICreator](https://github.com/NBICreator/NBICreator/releases/latest).
 
 1. When NBICreator opens select the "Imagr" tab.
 
@@ -105,7 +105,7 @@ NBICreator is an **external** project please make sure and view the the [latest 
 
 1. Under the "Imagr" sub-menu make sure and add your "Configuration URL". An example URL could be `file:///Volumes/Image%20Volume/imagr/imagr_config.plist`. This menu will also allow you to choose your Imagr version.
 
-  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image Volume" when booted from the drive. At this time, NBICreator has beta support for `file:///` type urls located [here](https://github.com/NBICreator/NBICreator/pull/21#issuecomment-210326391).
+  **Note:** NBICreator is making a NetInstall set so the Volume name will show up as "Image Volume" when booted from the drive.
 
   [[https://github.com/grahamgilbert/imagr/blob/master/img/NBICreator-06.png]]
 
