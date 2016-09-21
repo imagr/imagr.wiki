@@ -22,4 +22,5 @@
 * [[Community Provided Scripts]]
 * [[DeployStudio Alternative Scripts]]
 * [[External Resources]]
+* [[GUI Tools]]
 * [[Troubleshooting]]
