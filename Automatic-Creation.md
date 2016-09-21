@@ -8,6 +8,8 @@ All of the below, unless specified should be run on a machine running OS X.
 * Step 4: ``cd where/you/copied/Tools``
 * Step 5: ``make nbi URL="http://my_server/imagr_config.plist"``
 
+If you would prefer to use a GUI to build your NetInstall, see [[GUI Tools]].
+
 ## I have a bit more time
 
 The included [Makefile](https://github.com/grahamgilbert/imagr/blob/master/Makefile) makes the process of creating a NetInstall near painless. You will need Xcode 6.0 or later installed if you want to build the development version. We currently have a few defaults that you might wish to override. By default, your configuration plist will be [validated](Workflow-Config#configuration-plist-validation). It's recommended you do this, but it can be disabled (see below on overriding defaults).
