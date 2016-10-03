@@ -9,6 +9,7 @@ Imagr supports multiple workflows - these workflows consist of components like t
   - [Autorun](#autorun)
   - [Default Workflow](#default-workflow)
   - [Background Image](#background-image)
+  - [Wait for Network](#wait-for-network)
 - [Workflow level](#workflow)
   - [Restart Action](#restart-action)
   - [Hidden](#hidden)
@@ -115,6 +116,15 @@ A custom background image can be specified:
 As of Imagr 1.1.1, Imagr can append the nib's OS version and build as a query string to the URL, as well as the screen's dimensions and aspect ratio, in case you want to return a customized image. For example: `Imagr.jpg?osver=10.11.5&osbuild=15F34&w=2560&h=1440&a=16-9`.
 
 The background window is automatically displayed unless Imagr is running from the Finder. You can control it by changing the `background_window` setting in the [[App-Config]], possible values are `never`, `always`, and `auto` (the default).
+
+#### Wait for Network
+
+By default, Imagr's first boot script will wait for a valid network connection before proceeding. If your first boot items, configure the network interface, this will be undesirable. To stop this, use the `wait_for_network` key - this is a boolean (`True` or `False`).
+
+``` xml
+<key>wait_for_network</key>
+<false/>
+```
 
 
 ## Workflow
