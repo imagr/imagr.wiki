@@ -144,6 +144,18 @@ Each workflow can have a ``restart_action`` defined. If no ``restart_action`` is
 <string>restart</string>
 ```
 
+#### First Boot Restart Action
+
+Each workflow can have a ``first_boot_reboot`` defined. If no ``first_boot_reboot`` is specified, Imagr will fall back to the default of ``True``.
+
+* ``True``: Once the first boot process is completed, Imagr will clean up and trigger a reboot.
+* ``False``: Once the first boot process is completed, Imagr will clean up and kill LoginLog.
+
+``` xml
+<key>first_boot_reboot</key>
+<false/>
+```
+
 #### Hidden
 
 By default, all workflows are included in the dropdown. If you have workflows that are only to be used within another workflow as an included workflow component, you should make them as hidden. Defaults to ``false``. 
