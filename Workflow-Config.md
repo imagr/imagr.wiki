@@ -90,7 +90,7 @@ If a password is set, the countdown will only begin once a user has logged in.  
 The value *must* match the name of one of the workflows or validation will fail.
 
 #### Autorun Time
-As of 1.3.5, Imagr now have the capability to configure an arbitrary countdown time. If the key is not present, it will honor the `autorun` property of 30s.
+As of 1.3.5, Imagr now has the capability to configure an arbitrary countdown time. If the key is not present, it will honor the `autorun` property of 30s.
 
 ```xml
 <key>autorun_time</key>
