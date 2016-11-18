@@ -62,7 +62,7 @@ Basic instructions for creating this NetInstall manually are located below. Xcod
 	$ sudo chmod -R 755 Packages/*
 	```
 
-1. Build your image. Make sure and change your Installer path to a valid OS X installer. For more details on AutoNBI visit the project [README](https://bitbucket.org/bruienne/autonbi/src).
+1. Build your image. Make sure and change your Installer path to a valid OS X installer. For more details on AutoNBI visit the project [README](https://github.com/bruienne/autonbi).
 
 	```
 	$ sudo ./AutoNBI.py -e -p -s "/Applications/Install OS X Yosemite.app" -f Packages -d ~/Desktop -n Imagr
