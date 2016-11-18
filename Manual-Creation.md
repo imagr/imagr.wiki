@@ -14,7 +14,7 @@ Basic instructions for creating this NetInstall manually are located below. Xcod
 1. Download AutoNBI.
 
 	```
-	$ curl -fsSL https://bitbucket.org/bruienne/autonbi/raw/master/AutoNBI.py -o ./AutoNBI.py
+	$ curl -fsSL https://raw.githubusercontent.com/bruienne/autonbi/master/AutoNBI.py -o ./AutoNBI.py
 	$ chmod 755 ./AutoNBI.py
 	```
 1. Download ``FoundationPlist.py`` to the current directory for AutoNBI.
