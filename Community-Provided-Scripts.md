@@ -38,3 +38,21 @@ Please note that this simple example will only work if your NBI was built with E
 ```
 
 Alternatively, you could write a script and call it via URL or write a payload free package.
+
+
+### Enabling System Integrity Protection
+On November 2016, Apple accidentally shipped 13" and 15" MacBook Pros without System Integrity Protection (SIP) enabled. This simple script will re-enable the protection.
+
+Please note that this simple example will only work if your NBI was built with El Capitan 10.11.0 or higher.
+```
+<dict>
+    <key>type</key>
+    <string>script</string>
+    <key>content</key>
+    <string>#!/bin/bash
+/usr/bin/csrutil enable
+    </string>
+    <key>first_boot</key>
+    <false/>
+</dict>
+```
