@@ -152,6 +152,17 @@ Each workflow can have a ``restart_action`` defined. If no ``restart_action`` is
 <string>restart</string>
 ```
 
+Setting in a component:
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>restart_action</string>
+    <key>action</key>
+    <string>restart</string>
+</dict>
+```
+
 #### First Boot Restart Action
 
 Each workflow can have a ``first_boot_reboot`` defined. If no ``first_boot_reboot`` is specified, Imagr will fall back to the default of ``True``.
