@@ -141,7 +141,7 @@ The following section details with workflow level configuration settings.
 
 #### Restart Action
 
-Each workflow can have a ``restart_action`` defined. If no ``restart_action`` is specified, Imagr will fall back to the default of ``none``.
+Each workflow can have a ``restart_action`` defined. If no ``restart_action`` is specified, Imagr will fall back to the default of ``none``. The restart action can be overridden by a component - useful if you wish to use a scripted included workflow to set the restart action.
 
 * ``restart``: Once the workflow is completed, Imagr will restart to the target volume.
 * ``shutdown``: Once the workflow is completed, Imagr will set the startup disk to the target volume and shut the Mac down.
