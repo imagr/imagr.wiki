@@ -8,7 +8,7 @@ Most issues with your workflow configuration plist can be found by using the `va
 ### Runtime logging
 When Imagr is running, log information is sent to the system log. You can read log file by opening Terminal and using the `tail` command.
 
-**On 10.12**
+**On 10.12 and later**
 ```bash
 log stream --style syslog --process "Imagr" --type log
 ```
