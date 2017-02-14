@@ -250,7 +250,7 @@ else:
 
 #### Packages
 
-Packages included in the workflow are installed at first boot by default. Set the ``first_boot`` key to ``false/`` install packages during the Imagr runtime. You can specify flat packages or bundle style packages that are in a disk image.
+Packages included in the workflow are installed at first boot by default. Set the ``first_boot`` key to ``false`` to install packages during the Imagr runtime. You can specify flat packages or bundle style packages that are in a disk image. Just make sure they are [Suitable for Deployment](https://github.com/MagerValp/AutoDMG/wiki/Packages-Suitable-for-Deployment).
 
 ``` xml
 <dict>
