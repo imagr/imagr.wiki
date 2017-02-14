@@ -193,6 +193,8 @@ By default, Imagr will bless the target volume to set it as the startup volume. 
 <false/>
 ```
 
+For a full example see the `Install OS X` workflow in the [Sample imagr_config.plist](#sample-imagr_configplist)
+
 ## Component
 
 The following section deals with Imagr components and their settings.
@@ -513,6 +515,27 @@ echo "{{target_volume}}"
 /usr/bin/touch "{{target_volume}}/some_file"</string>
         </dict>
       </array>
+    </dict>
+    <dict>
+      <key>name</key>
+      <string>Install OS X</string>
+      <key>description</key>
+      <string>COSXIP example workflow to installs OS X on the target volume.</string>
+      <key>components</key>
+      <array>
+        <dict>
+          <key>type</key>
+          <string>package</string>
+          <key>url</key>
+          <string>http://192.168.178.135/COSXIP-10.11.3.dmg</string>
+          <key>bless_target</key>
+          <false/>
+          <key>first_boot</key>
+          <false/>
+        </dict>
+      </array>
+      <key>restart_action</key>
+      <string>restart</string>
     </dict>
   </array>
 </dict>
