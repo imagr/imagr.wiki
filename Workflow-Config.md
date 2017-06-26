@@ -12,6 +12,7 @@ Imagr supports multiple workflows - these workflows consist of components like t
   - [Wait for Network](#wait-for-network)
 - [Workflow level](#workflow)
   - [Restart Action](#restart-action)
+  - [First Boot Restart Action](#first-boot-restart-action)
   - [Hidden](#hidden)
   - [Startup Disk](#startup-disk)
 - [Component level](#component)
