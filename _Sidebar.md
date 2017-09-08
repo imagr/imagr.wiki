@@ -24,3 +24,4 @@
 * [[External Resources]]
 * [[GUI Tools]]
 * [[Troubleshooting]]
+* [[High Sierra Notes]]
