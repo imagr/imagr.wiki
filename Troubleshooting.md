@@ -23,6 +23,8 @@ Ctrl+C will stop it.
 
 It might be necessary to read the entire output with other commands like `cat`, `log output`, or the Console application if using NBICreator/AutoImagrNBI, in order to verify where an error might have occurred. 
 
+If you are experiencing crashing, it is recommended you launch Imagr manually. The easiest way to do this is to add `STARTTERMINAL=True` to your `make` command when building the nbi and then launching Imagr manually by calling `/System/Installation/Packages/Imagr.app/Contents/MacOS/Imagr`.
+
 ### Post Image
 After Imagr has completed any processes while in the NetInstall environment a LaunchDaemon will take care of installing any scripts, packages, or renaming the computer at first boot, if those settings were enabled in your [Workflow-Config](Workflow-Config). These operations are logged to:
 
