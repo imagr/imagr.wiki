@@ -16,7 +16,7 @@ The following need extensive testing prior to 10.13's release:
 Currently, it is only AutoNBI images that support booting into 10.13. This is the tool that is used during `make nbi`, but at present the 10.13 compatible version has not been merged into master, so you will need to pass the following into your `make` command:
 
 ```
-make nbi build=Testing AUTONBIURL=https://raw.githubusercontent.com/bruienne/autonbi/feature/highsierra/AutoNBI.py
+make nbi AUTONBIURL=https://raw.githubusercontent.com/bruienne/autonbi/feature/highsierra/AutoNBI.py
 ```
 
 ## Firmware
