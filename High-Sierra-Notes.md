@@ -13,33 +13,55 @@ The following need extensive testing prior to 10.13's release:
 
 ## Your nbi
 
-Currently, it is only AutoNBI images that support booting into 10.13. This is the tool that is used during `make nbi`, but at present the 10.13 compatible version has not been merged into master, so you will need to pass the following into your `make` command:
-
-```
-make nbi AUTONBIURL=https://raw.githubusercontent.com/bruienne/autonbi/master/AutoNBI.py
+Currently, only **AutoNBI** images support booting into 10.13. This is the tool that is used during `make nbi`.
 ```
 
 ## Firmware
 
 To be able to boot from a APFS formatted disk, the target Mac's firmware needs to be updated. An update package can be generated using the following script (thanks to Greg Neagle & Pepijn Bruienne for their work on this).
 
-```
+```bash
 #!/bin/sh
+# Based on investigations and work by Pepijn Bruienne
+# Expects a single /Applications/Install macOS High Sierra*.app on disk
 
+IDENTIFIER="com.foo.FirmwareUpdateStandalone"
+VERSION=1.0
+
+# find the Install macOS High Sierra.app and mount the embedded InstallESD disk image
+echo "Mounting High Sierra ESD disk image..."
 /usr/bin/hdiutil mount /Applications/Install\ macOS\ High\ Sierra*.app/Contents/SharedSupport/InstallESD.dmg
 
+# expand the FirmwareUpdate.pkg so we can copy resources from it
+echo "Expanding FirmwareUpdate.pkg"
 /usr/sbin/pkgutil --expand /Volumes/InstallESD/Packages/FirmwareUpdate.pkg /tmp/FirmwareUpdate
 
+# we don't need the disk image any more
+echo "Ejecting disk image..."
+/usr/bin/hdiutil eject /Volumes/InstallESD
+
+# make a place to stage our pkg resources
 /bin/mkdir -p /tmp/FirmwareUpdateStandalone/scripts
 
+# copy the needed resources
+echo "Copying package resources..."
 /bin/cp /tmp/FirmwareUpdate/Scripts/postinstall_actions/update /tmp/FirmwareUpdateStandalone/scripts/postinstall
-
+# add an exit 0 at the end of the script
+echo "" >> /tmp/FirmwareUpdateStandalone/scripts/postinstall
+echo "" >> /tmp/FirmwareUpdateStandalone/scripts/postinstall
+echo "exit 0" >> /tmp/FirmwareUpdateStandalone/scripts/postinstall
 /bin/cp -R /tmp/FirmwareUpdate/Scripts/Tools /tmp/FirmwareUpdateStandalone/scripts/
 
-/usr/bin/pkgbuild --nopayload --scripts /tmp/FirmwareUpdateStandalone/scripts --identifier com.foo.FirmwareUpdateStandalone --version 1.0 /tmp/FirmwareUpdateStandalone/FirmwareUpdateStandalone.pkg
+# build the package
+echo "Building standalone package..."
+/usr/bin/pkgbuild --nopayload --scripts /tmp/FirmwareUpdateStandalone/scripts --identifier "$IDENTIFIER" --version "$VERSION" /tmp/FirmwareUpdateStandalone/FirmwareUpdateStandalone.pkg
+
+# clean up
+/bin/rm -r /tmp/FirmwareUpdate
+/bin/rm -r /tmp/FirmwareUpdateStandalone/scripts
 ```
 
-The resulting package should be used in a `package` component that is installed during the Imagr run (so `first_boot` should be `<false/>`) and installed prior to restoring your APFS image.
+The resulting package (located at /tmp/FirmwareUpdateStandalone/FirmwareUpdateStandalone.pkg) should be used in a `package` component that is installed during the Imagr run (so `first_boot` should be `<false/>`) and installed **prior** to restoring your APFS image.
 
 ## Disk format
 
