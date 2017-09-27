@@ -62,7 +62,7 @@ echo "Building standalone package..."
 /bin/rm -r /tmp/FirmwareUpdateStandalone/scripts
 ```
 
-The resulting package (located at `/tmp/FirmwareUpdateStandalone/FirmwareUpdateStandalone.pkg`) should be used in a `package` component that is installed during the Imagr run (so `first_boot` should be `<false/>`) and installed **prior** to restoring your APFS image.
+The resulting package (located at `/tmp/FirmwareUpdateStandalone/FirmwareUpdateStandalone.pkg`) should be used in a `package` component that is installed during the Imagr run (so `first_boot` should be `<false/>`).
 
 ```xml
 <dict>
