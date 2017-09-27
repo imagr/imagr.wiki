@@ -19,7 +19,7 @@ Currently, only **AutoNBI** images support booting into 10.13. This is the tool 
 
 To be able to boot from a APFS formatted disk, the target Mac's firmware needs to be updated. An update package can be generated using the following script (thanks to Greg Neagle & Pepijn Bruienne for their work on this).
 
-The script requires a copy of High Sierra in your /Applications folder. A **full** .app is required (not a [stub](https://managingosx.wordpress.com/2017/09/26/some-stuff-about-install-macos-high-sierra-app/)
+The script requires a copy of High Sierra in your /Applications folder. A **full** .app is required (not a [stub installer](https://managingosx.wordpress.com/2017/09/26/some-stuff-about-install-macos-high-sierra-app/))
 
 ```bash
 #!/bin/sh
