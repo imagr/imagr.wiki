@@ -63,6 +63,23 @@ echo "Building standalone package..."
 
 The resulting package (located at `/tmp/FirmwareUpdateStandalone/FirmwareUpdateStandalone.pkg`) should be used in a `package` component that is installed during the Imagr run (so `first_boot` should be `<false/>`) and installed **prior** to restoring your APFS image.
 
+```xml
+<dict>
+    <key>first_boot</key>
+    <false/>
+    <key>type</key>
+    <string>package</string>
+    <key>url</key>
+    <string>http://imagr/pkgs/FirmwareUpdateStandalone.pkg</string>
+</dict>
+<dict>
+    <key>type</key>
+    <string>image</string>
+    <key>url</key>
+    <string>http://imagr/dmgs/macOS_10.13.apfs.dmg</string>
+</dict>
+```
+
 ## Disk format
 
 You should format any existing HFS disks as APFS using Disk Utility before restoring an APFS disk image into it.
