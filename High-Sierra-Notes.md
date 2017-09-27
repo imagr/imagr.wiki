@@ -4,7 +4,7 @@ The current master branch of Imagr supports running in macOS 10.13 High Sierra a
 
 ## What needs testing?
 
-The following need extensive testing prior to 10.13's release:
+The following still needs extensive testing on macOS High Sierra (10.13):
 
 * Restoring both HFS and APFS images
 * Running scripts at both during the Imagr run and during first boot
