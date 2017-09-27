@@ -14,7 +14,7 @@ The following still needs extensive testing on macOS High Sierra (10.13):
 ## Your nbi
 
 Currently, only **AutoNBI** images support booting into 10.13. This is the tool that is used during `make nbi`.
-```
+
 
 ## Firmware
 
