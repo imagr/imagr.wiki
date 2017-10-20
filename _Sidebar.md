@@ -25,3 +25,4 @@
 * [[GUI Tools]]
 * [[Troubleshooting]]
 * [[High Sierra Notes]]
+* [[startosinstall Notes]]
