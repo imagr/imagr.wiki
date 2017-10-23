@@ -1,3 +1,10 @@
+#### TL;DR: ####
+  * "Install macOS High Sierra.app" support only  
+  * `autonbi` support only
+  * `startosinstall` workflow component must be LAST.
+
+#### Additional details for people with a greater attention span ####
+
 These are notes on the support for installing macOS using the `startosinstall` tool in "Install macOS High Sierra.app". All testing and development is being done with the goal of using this component to install 10.13 and later. Early testing of using it to install 10.12.6 Sierra was unsuccessful.
 
 #### Workflow component:
