@@ -2,37 +2,21 @@ The included [``Makefile``](https://github.com/grahamgilbert/imagr/blob/master/M
 
 
 * ``URL`` - The URL to your Imagr Configuration plist.
-* ``APP`` - The path to your OS X installer.
+* ``REPORTURL`` - The URL for [[reporting|reporting]].
+* ``APP`` - The path to your macOS installer.
 * ``OUTPUT`` - The output path of your NBI file.
 * ``NBI`` - The output name of your NBI file.
 * ``AUTONBIURL`` - The URL where AutoNBI can be found. Override this if you want to use a different version of AutoNBI.
 * ``FOUNDATIONPLISTURL`` - The URL where FoundationPlist can be found. Override this if you want to use a different version of FoundationPlist.
-* ``ARGS`` - Arguments passed to AutoNBI. Make sure and include ``-p`` at minimum as python is needed for Imagr. For a full list of available arguments visit [AutoNBI project page](https://bitbucket.org/bruienne/autonbi/src/).
+* ``ARGS`` - Arguments passed to AutoNBI. Make sure and include ``--add-python`` at minimum as python is needed for Imagr. For a full list of available arguments visit [AutoNBI project page](https://github.com/bruienne/autonbi).
 * ``BUILD`` - Variable to use the latest Github [release](https://github.com/grahamgilbert/imagr/releases) for building a Netboot set or local developmental code. Options: ``Release`` OR ``Testing``.
-* ``VALIDATE`` - Validates your Imagr Configuration plist for formatting issues.
+* ``VALIDATE`` - Validates your Imagr Configuration plist for formatting issues prior to building the NBI.
 * ``INDEX`` - Configures NBImageInfo.plist with an Index value. Override this if you already have hosted NBIs.
 * ``SYSLOG`` - Configures logging to a remote syslog server.  Transport options are ``UDP`` or ``TCP``, facility must be lower case.
 * ``DMGPATH`` - A path to a local copy of the Imagr release DMG.
+* ``STARTTERMINAL`` - Launch Imagr from Terminal inside your NBI. This is for testing/debug purposes.
 
-``` bash
-# Defaults
-URL="http://192.168.178.135/imagr_config.plist"
-REPORTURL=none
-APP="/Applications/Install macOS High Sierra.app"
-OUTPUT=~/Desktop
-NBI="Imagr"
-DMGPATH=none
-ARGS= --enable-nbi --add-python
-BUILD=Release
-AUTONBIURL=https://raw.githubusercontent.com/bruienne/autonbi/master/AutoNBI.py
-AUTONBIRCNBURL=https://raw.githubusercontent.com/bruienne/autonbi/feature/ramdisk/rc.netboot
-FOUNDATIONPLISTURL=https://raw.githubusercontent.com/munki/munki/master/code/client/munkilib/FoundationPlist.py
-INDEX="5001"
-VALIDATE=True
-SYSLOG=none
-TMPMOUNT="/private/tmp/imagr-mount"
-STARTTERMINAL=False
-```
+The default values for all of the options above can be found in the [Makefile](https://github.com/grahamgilbert/imagr/blob/master/Makefile)
 
 Sample ``config.mk``:
 
