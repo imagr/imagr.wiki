@@ -17,17 +17,21 @@ The included [``Makefile``](https://github.com/grahamgilbert/imagr/blob/master/M
 ``` bash
 # Defaults
 URL="http://192.168.178.135/imagr_config.plist"
-APP="/Applications/Install OS X El Capitan.app"
+REPORTURL=none
+APP="/Applications/Install macOS High Sierra.app"
 OUTPUT=~/Desktop
 NBI="Imagr"
+DMGPATH=none
 ARGS= --enable-nbi --add-python
 BUILD=Release
 AUTONBIURL=https://raw.githubusercontent.com/bruienne/autonbi/master/AutoNBI.py
+AUTONBIRCNBURL=https://raw.githubusercontent.com/bruienne/autonbi/feature/ramdisk/rc.netboot
 FOUNDATIONPLISTURL=https://raw.githubusercontent.com/munki/munki/master/code/client/munkilib/FoundationPlist.py
 INDEX="5001"
 VALIDATE=True
 SYSLOG=none
-DMGPATH=none
+TMPMOUNT="/private/tmp/imagr-mount"
+STARTTERMINAL=False
 ```
 
 Sample ``config.mk``:
