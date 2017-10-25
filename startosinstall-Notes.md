@@ -7,6 +7,14 @@
 
 These are notes on the support for installing macOS using the `startosinstall` tool in "Install macOS High Sierra.app". All testing and development is being done with the goal of using this component to install 10.13 and later. Early testing of using it to install 10.12.6 Sierra was unsuccessful.
 
+#### Requirements ####
+
+  * "Install macOS High Sierra.app" wrapped in a disk image, available via http/https. You can create such a disk image like so:   
+  ```
+  sudo hdiutil create -srcfolder /Applications/Install\ macOS\ High\ Sierra.app ~/Desktop/Install_macOS_High_Sierra.dmg
+  ```
+  * 10.12.6 or 10.13 NetInstall-style nbi, such as that built via `autonbi` and/or the `make nbi` support that is documented here: [[Automatic Creation]] and [[Makefile Override]] and [[Manual Creation]]
+
 #### Workflow component:
 
 ```xml
