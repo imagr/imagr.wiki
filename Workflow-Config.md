@@ -17,6 +17,7 @@ Imagr supports multiple workflows - these workflows consist of components like t
   - [Startup Disk](#startup-disk)
 - [Component level](#component)
   - [Images](#images)
+  - [startosinstall](#startosinstall)
   - [Included Workflow](#included-workflow)
     - [Scripted included workflows](#scripted-included-workflows)
   - [Packages](#packages)
@@ -215,6 +216,22 @@ Disk Images to restore are mounted over HTTP & then restored via Apple Software 
     <true/>
 </dict>
 ```
+
+
+#### startosinstall
+
+startosinstall allows you to install macOS, similarly to how Internet Recovery/Mac App Store function. This optional is available from Imagr 1.4, there is an example of that key below.
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>startosinstall</string>
+    <key>url</key>
+    <string>http://192.168.178.135/Install%20macOS%20High%20Sierra-10.13.dmg</string>
+</dict>
+```
+
+For additional notes on startosinstall please see [this wiki article](./wiki/startosinstall-Notes)
 
 #### Included Workflow
 It is possible to chain workflows together using the ``included_workflow`` type. Many environments will have more than one workflow but will also have a need for custom packages/scripts. Instead of duplicating large chunks of data in your Workflow Config, you are able to create "sub-workflows" that you might wish to include in multiple workflows. *WARNING* There is no checking for loops
