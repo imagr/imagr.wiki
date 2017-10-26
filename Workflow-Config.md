@@ -245,7 +245,7 @@ For additional information on RAM disks, please see [this wiki article](./RAM-Di
 
 #### startosinstall
 
-startosinstall allows you to install macOS, similarly to how Internet Recovery/Mac App Store function. This optional is available from Imagr 1.4, there is an example of that key below.
+startosinstall allows you to install macOS, similarly to how Internet Recovery/Mac App Store function. This optional is available on Imagr 1.4 and higher.
 
 ``` xml
 <dict>
