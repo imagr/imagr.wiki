@@ -18,6 +18,9 @@
 ### External Drive
 * [[Creating an External Drive]]
 
+### RAM Disk
+* [[RAM Disk Expiremental]]
+
 ### Further Resources
 * [[Community Provided Scripts]]
 * [[DeployStudio Alternative Scripts]]
