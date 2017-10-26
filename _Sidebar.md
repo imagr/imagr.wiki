@@ -19,7 +19,7 @@
 * [[Creating an External Drive]]
 
 ### RAM Disk
-* [[RAM Disk Expiremental]]
+* [[RAM-Disk-%5BExperimental%5D]]
 
 ### Further Resources
 * [[Community Provided Scripts]]
