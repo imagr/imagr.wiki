@@ -1,3 +1,5 @@
+# These notes were based on an imaging workflow that is not officially supported by Apple. Please see the [startosinstall notes](https://github.com/grahamgilbert/imagr/wiki/startosinstall-Notes) page for an Apple approved method of installing High Sierra.
+
 The current release of Imagr supports running in macOS 10.13 High Sierra and restoring APFS volumes. However, the following should be noted when testing.
 
 **Important!** When you restore an APFS disk image it will wipe the entire device, not just the partition you specify. For most users, this won't be an issue, but you should be aware of this if you use Imagr with multiple partitions.
