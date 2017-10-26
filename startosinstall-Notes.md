@@ -11,12 +11,12 @@
   - [startosinstall and 10.12.6](#startosinstall-and-10.12.6)
 
 # TL DR
-* `Install macOS High Sierra.app` support only
+* AutoDMG media is not supported
+* `Install macOS High Sierra.app` (10.13+) support
 * If you need additional packages, please follow the [Alternate workflow with additional packages](#alternate-workflow-with-additional-packages)
 * `autonbi` support only
 * `startosinstall` workflow component must be LAST.
 * 10.12 and 10.13 NBIs supported.
-* `startosinstall` on 10.12.6 is unsupported.
 
 # Requirements
 
