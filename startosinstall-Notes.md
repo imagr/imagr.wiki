@@ -4,15 +4,19 @@
 - [Requirements](#requirements)
 - [Workflow Component](#workflow)
   - [Optional additional_startosinstall_options](#optional-additional_startosinstall_options)
-  - [Additional package notes](#additional-package-notes)
+  - [Additional package notes and Apple bugs](#additional-package-notes-and-apple-bugs)
 - [Alternate workflow with additional packages](#alternate-workflow-with-additional-packages)
 - [Testing notes](#testing-notes)
 - [More details](#more-details)
+  -[startosinstall and 10.12.6](#startosinstall-and-10.12.6)
 
 # TL DR
-  * "Install macOS High Sierra.app" support only  
-  * `autonbi` support only
-  * `startosinstall` workflow component must be LAST.
+* `Install macOS High Sierra.app` support only
+* If you need additional packages, please follow the [Alternate workflow with additional packages](#alternate-workflow-with-additional-packages)
+* `autonbi` support only
+* `startosinstall` workflow component must be LAST.
+* 10.12 and 10.13 NBIs supported.
+* `startosinstall` on 10.12.6 is unsupported.
 
 # Requirements
 
@@ -88,9 +92,11 @@ Optional `additional_package_urls`:
         </dict>
 ```
 
-## Additional package notes
+## Additional package notes and Apple bugs
 
 Additional packages must be flat distribution-style packages. I did not find they needed to be signed.
+
+### Apple Bugs
 
 As of 10.13 release, specifying more than one additional package appears to be broken; `startosinstall` doesn't seem to properly stage all the packages.
 
@@ -188,11 +194,7 @@ Brief testing shows this works (at least for 10.13 installs), but the UI is bad:
 After the macOS install is complete and the machine boots to the new OS, it sits at a black screen while the cached packages are installed: LoginLog.app does not display a UI.
 
 # Testing notes
-
-You may use a machine running either 10.12.6 or 10.13 for testing. Clone this repo locally:  
-`git clone https://github.com/gregneagle/imagr.git gregneagle-imagr`
-
-In the same directory as the cloned repo, make a `config.mk` file. Recommended contents:
+In the same directory as the imagr repo, make a `config.mk` file. Recommended contents:
 
 ```
 BUILD=Testing
@@ -208,7 +210,7 @@ NBI="startosinstall_testing_Imagr" # substitute your nbi name
 
 Since we set `STARTTERMINAL=True` in the Makefile override, when this nbi boots it will open a terminal window instead of starting Imagr. This lets us see logging and debugging info. Launch Imagr like so:
 
-```
+``` bash
 /System/Installation/Packages/Imagr.app/Contents/MacOS/Imagr
 ```
 
@@ -216,4 +218,7 @@ To test later updates to the code, you don't have to go through the lengthy `mak
 
 # More details
 
-These are notes on the support for installing macOS using the `startosinstall` tool in "Install macOS High Sierra.app". All testing and development is being done with the goal of using this component to install 10.13 and later. Early testing of using it to install 10.12.6 Sierra was unsuccessful.
+These are notes on the support for installing macOS using the `startosinstall` tool in "Install macOS High Sierra.app". All testing and development is being done with the goal of using this component to install 10.13 and later. 
+
+## startosinstall and 10.12.6
+Testing of `startosinstall` to install 10.12.6 Sierra was unsuccessful. Please continue to use image workflows for 10.12.
