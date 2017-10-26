@@ -1,3 +1,13 @@
+## Table of Contents
+
+- [Makefile](#makefile)
+- [Custom STARTTERMINAL](#Custom-STARTTERMINAL)
+
+
+<!-- end toc -->
+
+## Makefile
+
 The included [``Makefile``](https://github.com/grahamgilbert/imagr/blob/master/Makefile) has a handful of defaults that you might wish to override. Although, you can do this via command line arguments it is much easier to do so with the creation of a ``config.mk`` file. This file needs to be located at the root of this project next to the ``Makefile``.
 
 
