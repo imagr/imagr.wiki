@@ -12,24 +12,20 @@
   - [startosinstall and 10.12.6](#startosinstall-and-10.12.6)
 
 # TL DR
-* `AutoDMG` media is not supported
-* `Install macOS High Sierra.app` (10.13+) support only
-* `autonbi` (10.12 -> 10.13) NetInstall NBIs support only. See [SIP and startosinstall](#sip-and-startosinstall)
+* Installing macOS from `Install macOS High Sierra.app` (10.13+) support only
+* `autonbi` (10.12.x or 10.13.x) NetInstall NBIs support only. See [SIP and startosinstall](#sip-and-startosinstall)
 * `startosinstall` workflow component must be **LAST**.
 * If you need additional packages, please follow the [Alternate workflow with additional packages](#alternate-workflow-with-additional-packages)
 
 # Requirements
 
 * "Install macOS High Sierra.app" wrapped in a disk image, available via http/https.
-* 10.12.6 or 10.13 NetInstall-style nbi, such as that built via `autonbi` and/or the `make nbi` support that is documented here: [[Automatic Creation]] and [[Makefile Override]] and [[Manual Creation]]
+* 10.12.6 or 10.13 NetInstall-style nbi, such as that built via `autonbi` and/or the `make nbi` support that is documented here: [[Automatic Creation]] and [[Makefile Override]] and [[Manual Creation]]  
 
-
-You can create such a disk image like so:  
+  You can create such a disk image like so:  
  
-``` bash
-sudo hdiutil create \
--srcfolder /Applications/Install\ macOS\ High\ Sierra.app ~/Desktop/Install_macOS_High_Sierra.dmg
-```
+  `sudo hdiutil create \`  
+  `-srcfolder /Applications/Install\ macOS\ High\ Sierra.app ~/Desktop/Install_macOS_High_Sierra.dmg`
 
 # Workflow
 
@@ -134,7 +130,7 @@ Assuming Apple eventually fixes these bugs, this should be a really useful way t
 
 # Alternate workflow with additional packages
 
-Since there are serious bugs in 10.13's `startosinstall` with regard to additional packages, and since 10.12's `startosinstall` does not support additional packages at all, I present an alternate workflow:
+Since there are serious bugs in 10.13's `startosinstall` with regard to additional packages,  I currently recommend an alternate workflow:
 
 ```xml
     <dict>
@@ -186,12 +182,11 @@ Since there are serious bugs in 10.13's `startosinstall` with regard to addition
     </dict>
 ```
 
-Package components must be installed **prior** to the startosinstall workflow. This is due to startosinstall triggering a reboot.
+Package components must be installed **prior** to the startosinstall component. This is due to startosinstall triggering a reboot.
 
-This uses package components that install at first boot. These are cached on the target disk (which might be empty to start) and then a macOS install is kicked off.
+This workflow uses package components that install at first boot. These are cached on the target disk (which might be empty to start) and then a macOS install is kicked off.
 
-Brief testing shows this works (at least for 10.13 installs), but the UI is bad:
-After the macOS install is complete and the machine boots to the new OS, it sits at a black screen while the cached packages are installed: LoginLog.app does not display a UI.
+Be sure to test that the user experience is acceptable for you -- it might be confusing what is happening at first boot depending on the exact packages being installed.
 
 # Testing notes
 In the same directory as the imagr repo, make a `config.mk` file. Recommended contents:
@@ -206,7 +201,9 @@ INDEX="5007" # substitute your index
 NBI="startosinstall_testing_Imagr" # substitute your nbi name
 ```
 
-`make nbi` to build a (NetInstall-style) nbi containing Imagr. Transfer the resulting nbi (which is by default created on your Desktop) to your NetBoot server and perform the needed incantations to get your NetBoot server to offer this nbi.
+(Don't put/leave any comments in your config.mk -- they are there in this document to help explain things.)
+
+Working from the directory containing the Makefile (typically the root of your cloned Imager repo), run `make nbi` to build a (NetInstall-style) nbi containing Imagr. Transfer the resulting nbi (which is by default created on your Desktop) to your NetBoot server and perform the needed incantations to get your NetBoot server to offer this nbi.
 
 Since we set `STARTTERMINAL=True` in the Makefile override, when this nbi boots it will open a terminal window instead of starting Imagr. This lets us see logging and debugging info. Launch Imagr like so:
 
@@ -217,8 +214,6 @@ Since we set `STARTTERMINAL=True` in the Makefile override, when this nbi boots 
 To test later updates to the code, you don't have to go through the lengthy `make nbi` process again; you can just do `make update` as long as you left a copy of the nbi in its original location (again, Desktop by default). You'd then copy the updated nbi to the NetBoot server and test again.
 
 # More details
-
-These are notes on the support for installing macOS using the `startosinstall` tool in "Install macOS High Sierra.app". All testing and development is being done with the goal of using this component to install 10.13 and later. 
 
 ## SIP and startosinstall
 System Integrity Protection (SIP) causes `startosinstall` to fail when creating the boot media for installation.
