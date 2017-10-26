@@ -8,7 +8,7 @@
 - [Alternate workflow with additional packages](#alternate-workflow-with-additional-packages)
 - [Testing notes](#testing-notes)
 - [More details](#more-details)
-  -[startosinstall and 10.12.6](#startosinstall-and-10.12.6)
+  - [startosinstall and 10.12.6](#startosinstall-and-10.12.6)
 
 # TL DR
 * `Install macOS High Sierra.app` support only
