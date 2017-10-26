@@ -1,21 +1,33 @@
-#### Important TL;DR facts: ####
+## Table of Contents
+
+- [TL/DR](#tl-dr)
+- [Requirements](#requirements)
+- [Workflow Component](#workflow)
+  - [Optional additional_startosinstall_options](#optional-additional_startosinstall_options)
+  - [Additional package notes](#additional-package-notes)
+- [Alternate workflow with additional packages](#alternate-workflow-with-additional-packages)
+- [Testing notes](#testing-notes)
+- [More details](#more-details)
+
+# TL DR
   * "Install macOS High Sierra.app" support only  
   * `autonbi` support only
   * `startosinstall` workflow component must be LAST.
 
-#### More details: ####
+# Requirements
 
-These are notes on the support for installing macOS using the `startosinstall` tool in "Install macOS High Sierra.app". All testing and development is being done with the goal of using this component to install 10.13 and later. Early testing of using it to install 10.12.6 Sierra was unsuccessful.
+* "Install macOS High Sierra.app" wrapped in a disk image, available via http/https.
+* 10.12.6 or 10.13 NetInstall-style nbi, such as that built via `autonbi` and/or the `make nbi` support that is documented here: [[Automatic Creation]] and [[Makefile Override]] and [[Manual Creation]]
 
-#### Requirements ####
 
-  * "Install macOS High Sierra.app" wrapped in a disk image, available via http/https. You can create such a disk image like so:   
-  ```
-  sudo hdiutil create -srcfolder /Applications/Install\ macOS\ High\ Sierra.app ~/Desktop/Install_macOS_High_Sierra.dmg
-  ```
-  * 10.12.6 or 10.13 NetInstall-style nbi, such as that built via `autonbi` and/or the `make nbi` support that is documented here: [[Automatic Creation]] and [[Makefile Override]] and [[Manual Creation]]
+You can create such a disk image like so:  
+ 
+``` bash
+sudo hdiutil create \
+-srcfolder /Applications/Install\ macOS\ High\ Sierra.app ~/Desktop/Install_macOS_High_Sierra.dmg
+```
 
-#### Workflow component:
+# Workflow
 
 ```xml
     <key>workflows</key>
@@ -42,7 +54,7 @@ These are notes on the support for installing macOS using the `startosinstall` t
 
 **This must be the last component in a given workflow; `startosinstall` will force a restart when it finishes setting up the macOS install; no subsequent workflow components will be executed.**
 
-Optional `additional_startosinstall_options`:
+## Optional additional_startosinstall_options
 
 ```xml
         <dict>
@@ -76,7 +88,7 @@ Optional `additional_package_urls`:
         </dict>
 ```
 
-#### Additional package notes
+## Additional package notes
 
 Additional packages must be flat distribution-style packages. I did not find they needed to be signed.
 
@@ -114,7 +126,7 @@ One other bug: The additional packages are installed after the machine boots int
 Assuming Apple eventually fixes these bugs, this should be a really useful way to deploy. But until then...
 
 
-#### Alternate workflow with additional packages
+# Alternate workflow with additional packages
 
 Since there are serious bugs in 10.13's `startosinstall` with regard to additional packages, and since 10.12's `startosinstall` does not support additional packages at all, I present an alternate workflow:
 
@@ -175,7 +187,7 @@ This uses package components that install at first boot. These are cached on the
 Brief testing shows this works (at least for 10.13 installs), but the UI is bad:
 After the macOS install is complete and the machine boots to the new OS, it sits at a black screen while the cached packages are installed: LoginLog.app does not display a UI.
 
-#### Testing notes
+# Testing notes
 
 You may use a machine running either 10.12.6 or 10.13 for testing. Clone this repo locally:  
 `git clone https://github.com/gregneagle/imagr.git gregneagle-imagr`
@@ -201,3 +213,7 @@ Since we set `STARTTERMINAL=True` in the Makefile override, when this nbi boots 
 ```
 
 To test later updates to the code, you don't have to go through the lengthy `make nbi` process again; you can just do `make update` as long as you left a copy of the nbi in its original location (again, Desktop by default). You'd then copy the updated nbi to the NetBoot server and test again.
+
+# More details
+
+These are notes on the support for installing macOS using the `startosinstall` tool in "Install macOS High Sierra.app". All testing and development is being done with the goal of using this component to install 10.13 and later. Early testing of using it to install 10.12.6 Sierra was unsuccessful.
