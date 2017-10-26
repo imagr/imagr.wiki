@@ -31,3 +31,6 @@ A future update may be able to reduce the minimum hardware requirements for an i
 
 ## Do I have to have two workflows, depending on hardware requirements?
 No. Imagr will calculate the amount of RAM available on the machine and if it does not meet the necessary hardware requirements, it will "downgrade" to the normal installation process for that workflow type.
+
+# Clever tricks with munki and startosinstall and RAM Disk
+If your munki server is available online and you are already hosting a 10.13+ dmg for upgrades, you can simply point your workflow to this same url.
