@@ -15,11 +15,11 @@
 * [[Manual Creation]]
 * [[Updating a NetInstall]]
 
+### OS Installation
+* [[startosinstall Notes]]
+
 ### External Drive
 * [[Creating an External Drive]]
-
-### startosinstall
-* [[startosinstall Notes]]
 
 ### RAM Disk
 * [[RAM Disk (Experimental)]]
