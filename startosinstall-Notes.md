@@ -1,6 +1,6 @@
 ## Table of Contents
 
-- [TL/DR](#tl-dr)
+- [TL;DR](#tldr)
 - [Requirements](#requirements)
 - [Workflow Component](#workflow)
   - [Optional additional_startosinstall_options](#optional-additional_startosinstall_options)
@@ -11,7 +11,7 @@
   - [SIP and startosinstall](#sip-and-startosinstall)
   - [startosinstall and 10.12.6](#startosinstall-and-10.12.6)
 
-# TL DR
+# TL;DR
 * Installing macOS from `Install macOS High Sierra.app` (10.13+) support only
 * `autonbi` (10.12.x or 10.13.x) NetInstall NBIs support only. See [SIP and startosinstall](#sip-and-startosinstall)
 * `startosinstall` workflow component must be **LAST**.
