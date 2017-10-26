@@ -12,7 +12,7 @@
 
 # TL DR
 * AutoDMG media is not supported
-* `Install macOS High Sierra.app` (10.13+) support
+* `Install macOS High Sierra.app` (10.13+) support only
 * If you need additional packages, please follow the [Alternate workflow with additional packages](#alternate-workflow-with-additional-packages)
 * `autonbi` support only
 * `startosinstall` workflow component must be LAST.
