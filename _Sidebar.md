@@ -18,6 +18,9 @@
 ### External Drive
 * [[Creating an External Drive]]
 
+### startosinstall
+* [[startosinstall Notes]]
+
 ### RAM Disk
 * [[RAM Disk (Experimental)]]
 
@@ -28,4 +31,3 @@
 * [[GUI Tools]]
 * [[Troubleshooting]]
 * [[High Sierra Notes]]
-* [[startosinstall Notes]]
