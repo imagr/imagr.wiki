@@ -204,7 +204,18 @@ The following section deals with Imagr components and their settings.
 
 #### Images
 
-Disk Images to restore are mounted over HTTP & then restored via Apple Software Restore (asr) to the target volume, and as such any images added will need to be scanned for restore beforehand. Verification of the restored image defaults to true. The option to disable verification is available from Imagr 1.1.0, there is an example of that key below.
+Disk Images to restore are mounted over HTTP & then restored via Apple Software Restore (asr) to the target volume, and as such any images added will need to be scanned for restore beforehand. Verification of the restored image defaults to true.
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>image</string>
+    <key>url</key>
+    <string>http://192.168.178.135/osx_custom_150410-10.10.3-14D131.hfs.dmg</string>
+</dict>
+```
+
+As of Imagr 1.1, you can optionally disable image verification. Below is an example.
 
 ``` xml
 <dict>
@@ -213,10 +224,24 @@ Disk Images to restore are mounted over HTTP & then restored via Apple Software 
     <key>url</key>
     <string>http://192.168.178.135/osx_custom_150410-10.10.3-14D131.hfs.dmg</string>
     <key>verify</key>
+    <false/>
+</dict>
+```
+
+As of Imagr 1.4, you can optionally use a RAM Disk. Below is an example.
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>image</string>
+    <key>url</key>
+    <string>http://192.168.178.135/osx_custom_150410-10.10.3-14D131.hfs.dmg</string>
+    <key>ramdisk</key>
     <true/>
 </dict>
 ```
 
+For additional information on RAM disks, please see [this wiki article](./RAM-Disk-(Experimental))
 
 #### startosinstall
 
@@ -231,7 +256,22 @@ startosinstall allows you to install macOS, similarly to how Internet Recovery/M
 </dict>
 ```
 
-For additional notes on startosinstall please see [this wiki article](./wiki/startosinstall-Notes)
+For additional notes on startosinstall please see [this wiki article](./startosinstall-Notes)
+
+As of Imagr 1.4, you can optionally use a RAM Disk. Below is an example.
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>startosinstall</string>
+    <key>url</key>
+    <string>http://192.168.178.135/Install%20macOS%20High%20Sierra-10.13.dmg</string>
+    <key>ramdisk</key>
+    <true/>
+</dict>
+```
+
+For additional information on RAM disks, please see [this wiki article](./RAM-Disk-(Experimental))
 
 #### Included Workflow
 It is possible to chain workflows together using the ``included_workflow`` type. Many environments will have more than one workflow but will also have a need for custom packages/scripts. Instead of duplicating large chunks of data in your Workflow Config, you are able to create "sub-workflows" that you might wish to include in multiple workflows. *WARNING* There is no checking for loops
