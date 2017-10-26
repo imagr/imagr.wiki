@@ -1,7 +1,7 @@
 ## Table of Contents
 
 - [Makefile](#makefile)
-- [Custom STARTTERMINAL](#Custom-STARTTERMINAL)
+- [Custom STARTTERMINAL](#custom-startterminal)
 
 
 <!-- end toc -->
