@@ -8,15 +8,15 @@
 - [Alternate workflow with additional packages](#alternate-workflow-with-additional-packages)
 - [Testing notes](#testing-notes)
 - [More details](#more-details)
+  - [SIP and startosinstall](#sip-and-startosinstall)
   - [startosinstall and 10.12.6](#startosinstall-and-10.12.6)
 
 # TL DR
-* AutoDMG media is not supported
+* `AutoDMG` media is not supported
 * `Install macOS High Sierra.app` (10.13+) support only
+* `autonbi` (10.12 -> 10.13) NetInstall NBIs support only. See [SIP and startosinstall](#sip-and-startosinstall)
+* `startosinstall` workflow component must be **LAST**.
 * If you need additional packages, please follow the [Alternate workflow with additional packages](#alternate-workflow-with-additional-packages)
-* `autonbi` support only
-* `startosinstall` workflow component must be LAST.
-* 10.12 and 10.13 NBIs supported.
 
 # Requirements
 
@@ -219,6 +219,11 @@ To test later updates to the code, you don't have to go through the lengthy `mak
 # More details
 
 These are notes on the support for installing macOS using the `startosinstall` tool in "Install macOS High Sierra.app". All testing and development is being done with the goal of using this component to install 10.13 and later. 
+
+## SIP and startosinstall
+System Integrity Protection (SIP) causes `startosinstall` to fail when creating the boot media for installation.
+
+NetRestore NBIs (Example: AutoImagrNBI) are currently impacted by this and cannot use this workflow.
 
 ## startosinstall and 10.12.6
 Testing of `startosinstall` to install 10.12.6 Sierra was unsuccessful. Please continue to use image workflows for 10.12.
