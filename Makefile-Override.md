@@ -30,4 +30,46 @@ BUILD=Testing
 INDEX="5555"
 SYSLOG="syslog://10.10.0.134:514/?transport=UDP&facility=local7"
 DMGPATH="/Users/my_user/Downloads/Imagr.dmg"
+STARTTERMINAL=True
 ```
+
+## Custom STARTTERMINAL
+As of Imagr 1.4, you can now customize your `config.mk` file with the following:
+
+``` bash
+STARTTERMINAL=Custom
+```
+
+This will allow you embed a custom rc-imaging file for use with Imagr.
+
+You will need to create a script named `custom` in the rc-imaging folder.
+``` bash
+ls -l ./imagr/rc-imaging
+custom
+terminal
+imagr
+```
+
+This will allow you to setup your environment in ways beyond a standard imagr configuration.
+
+Example:
+``` bash
+#!/bin/bash
+OS=`/usr/bin/sw_vers -productVersion`
+if [[ "$OS" == *10.13* ]]
+  then
+    defaults write /var/root/Library/Preferences/com.apple.DiskUtility.plist SidebarShowAllDevices -bool TRUE
+fi
+/bin/mkdir -p /Volumes/imagr
+/sbin/mount -t smbfs //guest@10.10.10.10/imagr /Volumes/imagr
+defaults write /var/root/Library/Preferences/com.grahamgilbert.Imagr.plist serverurl -string "http://10.10.10.10/imagr/config.plist"
+/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal
+```
+
+In this example we are doing the following:
+- Showing all sidebar devices on Disk Utility if the NBI is 10.13.
+- Creating an imagr folder and then mounting a guest assessable smb share
+- Overriding the serverurl embedded in the NBI to a test url
+- Opening Terminal
+
+This then allows us to do something like running `/Volumes/imagr/Imagr/Contents/MacOS/Imagr` which then opens Imagr on that share. This is useful if you are working on an Imagr feature and don't want to continually rebuild your NBI.
