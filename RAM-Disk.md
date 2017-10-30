@@ -1,4 +1,7 @@
 # RAM Disk
+
+(use of a RAM Disk is _**experimental**_)
+
 As of Imagr 1.4, you can now utilize a RAM Disk with the following workflows:
 
 - startosinstall
