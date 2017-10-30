@@ -1,3 +1,5 @@
+### ‼️ The new `startosinstall` functionality cannot be used with external boot drives created using the techniques described below. ‼️ 
+---
 ### ‼️ This page uses two external projects. Please send issues accordingly. ‼️ 
 
 ---
