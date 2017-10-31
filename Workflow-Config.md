@@ -482,6 +482,8 @@ The target volume can be erased beforehand. You can optionally assign a new name
 </dict>
 ```
 
+To see a complete list of supported file systems, run `diskutil listFilesystems` in Terminal on a Mac running the same build as the nbi is built on. It is recommended to use HFS+ on Macs running 10.12 and below. APFS is not supported on 10.11 and below and is not recommended on 10.12 as a boot volume.
+
 _Note that this is not necessary to do before Image tasks. The Image component will erase the drive as part of the restore process._
 
 #### Partition
