@@ -20,12 +20,12 @@
 ## Requirements
 
 * "Install macOS High Sierra.app" wrapped in a disk image, available via http/https.
-* 10.12.6 or 10.13 NetInstall-style nbi, such as that built via `autonbi` and/or the `make nbi` support that is documented here: [[Automatic Creation]] and [[Makefile Override]] and [[Manual Creation]]  
-
   You can create such a disk image like so:  
  
   `sudo hdiutil create \`  
   `-srcfolder /Applications/Install\ macOS\ High\ Sierra.app ~/Desktop/Install_macOS_High_Sierra.dmg`
+
+* 10.12.6 or 10.13 NetInstall-style nbi, such as that built via `autonbi` and/or the `make nbi` support that is documented here: [[Automatic Creation]] and [[Makefile Override]] and [[Manual Creation]]  
 
 ## Workflow
 
