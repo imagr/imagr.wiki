@@ -1,5 +1,6 @@
 ## Table of Contents
 
+- [Introduction](#introduction)
 - [TL;DR](#tldr)
 - [Requirements](#requirements)
 - [Workflow Component](#workflow)
@@ -10,6 +11,10 @@
 - [More details](#more-details)
   - [SIP and startosinstall](#sip-and-startosinstall)
   - [startosinstall and 10.12.6](#startosinstall-and-10.12.6)
+
+## Introduction
+
+Imagr can install macOS High Sierra (10.13) to a target volume via the new `startosinstall` workflow component. You may target an empty volume or volume containing data or a volume containing an OS, just as if you install macOS "by hand."
 
 ## TL;DR
 * Installing macOS from `Install macOS High Sierra.app` (10.13+) support only
