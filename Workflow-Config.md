@@ -271,7 +271,7 @@ As of Imagr 1.4, you can optionally use a RAM Disk. Below is an example.
 </dict>
 ```
 
-For additional information on RAM disks, please see [this wiki article](./RAM-Disk-(Experimental))
+For additional information on RAM disks, please see [this wiki article](./RAM-Disk)
 
 #### Included Workflow
 It is possible to chain workflows together using the ``included_workflow`` type. Many environments will have more than one workflow but will also have a need for custom packages/scripts. Instead of duplicating large chunks of data in your Workflow Config, you are able to create "sub-workflows" that you might wish to include in multiple workflows. *WARNING* There is no checking for loops
