@@ -241,7 +241,7 @@ As of Imagr 1.4, you can optionally use a RAM Disk. Below is an example.
 </dict>
 ```
 
-For additional information on RAM disks, please see [this wiki article](./RAM-Disk-(Experimental))
+For additional information on RAM disks, please see [this wiki article](./RAM-Disk)
 
 #### startosinstall
 
