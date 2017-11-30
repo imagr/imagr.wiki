@@ -132,6 +132,7 @@ One other bug: The additional packages are installed after the machine boots int
 
 Assuming Apple eventually fixes these bugs, this should be a really useful way to deploy. But until then...
 
+Update: you can workaround the first bug by ensuring all the extra packages are distribution packages that contain unique "product id"s. See https://managingosx.wordpress.com/2017/11/17/customized-high-sierra-install-issues-and-workarounds/ for more information.
 
 ## Alternate workflow with additional packages
 
