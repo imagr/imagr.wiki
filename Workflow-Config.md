@@ -1,4 +1,3 @@
-``` xml
 Imagr supports multiple workflows - these workflows consist of components like the image to restore, packages, and scripts. The ``serverurl`` key points to your workflow configuration, referenced in the documentation as ``imagr_config.plist``. This plist can be named anything but needs to match your ``serverurl`` key from ``com.grahamgilbert.Imagr.plist``. The majority of the options should be straightforward (sample located at the bottom).
 
 ## Table of Contents
