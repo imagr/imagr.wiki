@@ -1,3 +1,4 @@
+``` xml
 Imagr supports multiple workflows - these workflows consist of components like the image to restore, packages, and scripts. The ``serverurl`` key points to your workflow configuration, referenced in the documentation as ``imagr_config.plist``. This plist can be named anything but needs to match your ``serverurl`` key from ``com.grahamgilbert.Imagr.plist``. The majority of the options should be straightforward (sample located at the bottom).
 
 ## Table of Contents
@@ -204,7 +205,7 @@ The following section deals with Imagr components and their settings.
 
 #### Images
 
-Disk Images to restore are mounted over HTTP & then restored via Apple Software Restore (asr) to the target volume, and as such any images added will need to be scanned for restore beforehand. Verification of the restored image defaults to true.
+Disk Images to restore are mounted over HTTP & then restored via Apple Software Restore (asr) to the target volume, and as such any images added will need to be scanned for restore beforehand. Verification of the restored image defaults to true. When deploying macOS 10.13 High Sierra, it is recommended that you now use [starosinstall](#startosinstall) instead.
 
 ``` xml
 <dict>
@@ -351,7 +352,6 @@ You can choose to set the computer name of the machine you restore with Imagr. (
 ```
 Adding the ``use_serial`` key will use the Mac's serial number as a default for the name:
 
-``` xml
 <dict>
     <key>type</key>
     <string>computer_name</string>
