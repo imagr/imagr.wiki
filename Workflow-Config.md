@@ -204,7 +204,7 @@ The following section deals with Imagr components and their settings.
 
 #### Images
 
-Disk Images to restore are mounted over HTTP & then restored via Apple Software Restore (asr) to the target volume, and as such any images added will need to be scanned for restore beforehand. Verification of the restored image defaults to true. When deploying macOS 10.13 High Sierra, it is recommended that you now use [starosinstall](#startosinstall) instead.
+Disk Images to restore are mounted over HTTP & then restored via Apple Software Restore (asr) to the target volume, and as such any images added will need to be scanned for restore beforehand. Verification of the restored image defaults to true. When deploying macOS 10.13 High Sierra, it is recommended that you now use [startosinstall](#startosinstall) instead.
 
 ``` xml
 <dict>
