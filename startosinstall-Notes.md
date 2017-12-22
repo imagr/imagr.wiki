@@ -18,7 +18,7 @@ Imagr can install macOS High Sierra (10.13) to a target volume via the new `star
 
 ## TL;DR
 * Installing macOS from `Install macOS High Sierra.app` (10.13+) support only
-* `autonbi` (10.12.x or 10.13.x) NetInstall NBIs support only. See [SIP and startosinstall](#sip-and-startosinstall)
+* `autonbi` (10.12.x or 10.13.x) NetInstall NBIs support __only__. See [SIP and startosinstall](#sip-and-startosinstall)
 * `startosinstall` workflow component must be **LAST**.
 * If you need additional packages, please follow the [Alternate workflow with additional packages](#alternate-workflow-with-additional-packages)
 
