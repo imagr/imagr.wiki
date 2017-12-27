@@ -1,6 +1,6 @@
 All of the below, unless specified should be run on a machine running OS X. 
 
-Note: When build target and build host OS must be the same major version.  For example, when creating a 10.13 NBI, you must build from a 10.13 machine.
+Note: Build target and build host OS must be the same major version.  For example, when creating a 10.13 NBI, you must build from a 10.13 machine.
 
 ## tl;dr (or, I just want an NBI)
 
