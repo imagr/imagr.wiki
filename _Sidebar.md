@@ -21,6 +21,9 @@
 ### External Drive
 * [[Creating an External Drive]]
 
+### Target Disk Mode
+* [[Target Disk Mode]]
+
 ### RAM Disk
 * [[RAM Disk]]
 
