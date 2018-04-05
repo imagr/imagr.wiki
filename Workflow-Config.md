@@ -408,6 +408,24 @@ Example configuration:
     <string>Europe/London</string>
 </dict>
 ```
+Important:  You cannot have non-escaped spaces in the keyboard_layout_name.  Here's an example of how to get such a layout to work with Imagr:
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>localize</string>
+    <key>keyboard_layout_name</key>
+    <string>Candadian\ -\ CSA</string>
+    <key>keyboard_layout_id</key>
+    <integer>80</integer>
+    <key>language</key>
+    <string>fr_CA</string>
+    <key>locale</key>
+    <string>fr_CA</string>
+    <key>timezone</key>
+    <string>America/Montreal</string>
+</dict>
+```
 
 #### Scripts
 
