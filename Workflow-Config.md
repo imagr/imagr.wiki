@@ -306,6 +306,25 @@ else:
 </dict>
 ```
 
+If you would like to fail out when an included workflow cannot be run, you can exit out and print to stderr.
+
+``` xml
+<dict>
+    <key>type</key>
+    <string>included_workflow</string>
+    <key>script</key>
+    <string>#!/usr/bin/python
+model = "{{machine_model}}"
+if model.startswith("VMware"):
+    print 'ImagrIncludedWorkflow: vmware_tools'
+else:
+    print >> sys.stderr, '\n\nNot a virtual machine.'
+    exit(1)</string>
+    </dict>
+</dict>
+```
+
+
 #### Packages
 
 Packages included in the workflow are installed at first boot by default. Set the ``first_boot`` key to ``false`` to install packages during the Imagr runtime. You can specify flat packages or bundle style packages that are in a disk image. Just make sure they are [Suitable for Deployment](https://github.com/MagerValp/AutoDMG/wiki/Packages-Suitable-for-Deployment).
