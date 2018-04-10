@@ -368,8 +368,10 @@ You can choose to set the computer name of the machine you restore with Imagr. (
     <string>computer_name</string>
 </dict>
 ```
+
 Adding the ``use_serial`` key will use the Mac's serial number as a default for the name:
 
+``` xml
 <dict>
     <key>type</key>
     <string>computer_name</string>
