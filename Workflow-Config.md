@@ -76,6 +76,13 @@ The password is a SHA hash - designed to stop customers from accidentally imagin
 $ python -c 'import hashlib; print hashlib.sha512("YOURPASSWORDHERE").hexdigest()'
 ```
 
+The resulting key/value pair in the workflow config would look like this (substituting the sha512 hash from the command above):
+
+```xml
+<key>password</key>
+<string>INSERTSHA512HERE</string>
+```
+
 As of Imagr 1.0.0, the password is no longer required.  Leaving the password key out of the configuration will bypass the login screen entirely.  This may allow users to re-image their own machines, so be careful.
 
 #### Autorun
