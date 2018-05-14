@@ -529,7 +529,7 @@ The target volume can be erased beforehand. You can optionally assign a new name
 
 To see a complete list of supported file systems, run `diskutil listFilesystems` in Terminal on a Mac running the same build as the nbi is built on. It is recommended to use HFS+ on Macs running 10.12 and below. APFS is not supported on 10.11 and below and is not recommended on 10.12 as a boot volume.
 
-Setting the ``eraseVolume`` ``format`` to ``auto_hfs_or_apfs`` will detect the format of the selected volume (HFS+ or APFS) and erase it using the same format. Allowing for a single ``eraseVolume`` for mixed deployments, i.e. on SSD, HDD, and Fusion Drive. For use with [startosinstall](./startosinstall-Notes).
+_Coming in 1.4.2:_ Setting the ``eraseVolume`` ``format`` to ``auto_hfs_or_apfs`` will detect the format of the selected volume (HFS+ or APFS) and erase it using the same format. Allowing for a single ``eraseVolume`` for mixed deployments, i.e. on SSD, HDD, and Fusion Drive. For use with [startosinstall](./startosinstall-Notes).
 
 The default if no format is specified is still JHFS+
 
