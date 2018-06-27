@@ -123,7 +123,7 @@ The value *must* match the name of one of the workflows or validation will fail.
 
 #### Background Image
 
-A custom background image can be specified:
+A custom background image can be specified inside the config's main `dict` (not inside any `workflows` array):
 
 ```xml
 <key>background_image</key>
