@@ -281,7 +281,7 @@ As of Imagr 1.4, you can optionally use a RAM Disk. Below is an example.
 For additional information on RAM disks, please see [this wiki article](./RAM-Disk)
 
 #### Included Workflow
-It is possible to chain workflows together using the ``included_workflow`` type. Many environments will have more than one workflow but will also have a need for custom packages/scripts. Instead of duplicating large chunks of data in your Workflow Config, you are able to create "sub-workflows" that you might wish to include in multiple workflows. Nested includes are supported (an ``included_workflow`` that calls a workflow containing additional ``included_workflow`` keys). *WARNING* There is no validation or sanity-checking performed by Imagr for infinite loops in nested includes; use carefully.
+It is possible to chain workflows together using the ``included_workflow`` type. Many environments will have more than one workflow but will also have a need for custom packages/scripts. Instead of duplicating large chunks of data in your Workflow Config, you are able to create "sub-workflows" that you might wish to include in multiple workflows. Nested includes are supported (an ``included_workflow`` that calls a workflow containing additional ``included_workflow`` keys). *WARNING*: There is no validation or sanity-checking performed by Imagr for infinite loops in nested includes; use carefully.
 ``` xml
 <dict>
   <key>type</key>
