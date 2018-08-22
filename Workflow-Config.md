@@ -130,7 +130,7 @@ A custom background image can be specified inside the config's main `dict` (not 
 <string>http://192.168.33.10/Imagr.jpg</string>
 ```
 
-As of Imagr 1.1.1, Imagr can append the NetBoot environment's OS version and build as a query string to the URL, as well as the screen's dimensions and aspect ratio, in case you want to return a customized image. For example: `Imagr.jpg?osver=10.11.5&osbuild=15F34&w=2560&h=1440&a=16-9`.
+As of Imagr 1.1.1, Imagr can append the NetBoot environment's OS version and build as a query string to the URL, as well as the screen's dimensions and aspect ratio, in case you want to return a customized image. For example: `Imagr.jpg?osver=10.11.5&osbuild=15F34&w=2560&h=1440&a=16-9` or `Imagr.jpg?osver=10.13.6&osbuild=17G2112&w=1680&h=1050&a=8-5` (8-5 being the "lowest common denominator" reduction of a 16-10 aspect ratio).
 
 The background window is automatically displayed unless Imagr is running from the Finder. You can control it by changing the `background_window` setting in the [[App-Config]], possible values are `never`, `always`, and `auto` (the default).
 
