@@ -358,9 +358,9 @@ Extra HTTP headers can be specified for flat packages (added in 0.0.5):
     <key>additional_headers</key>
     <array>
         <string>Authorization: Basic YWRtaW46c2VjcmV0</string>
-        <string>X-enrolment-build: production</string>
-        <string>X-enrolment-site: london</string>
-        <string>X-enrolment-salgroup: 36</string>
+        <string>X-enrollment-build: production</string>
+        <string>X-enrollment-site: london</string>
+        <string>X-enrollment-salgroup: 36</string>
     </array>
 </dict>
 ```
@@ -502,9 +502,9 @@ When using a URL, you can pass additional HTTP headers (added in 0.0.5):
     <key>additional_headers</key>
     <array>
         <string>Authorization: Basic YWRtaW46c2VjcmV0</string>
-        <string>X-enrolment-build: production</string>
-        <string>X-enrolment-site: london</string>
-        <string>X-enrolment-salgroup: 36</string>
+        <string>X-enrollment-build: production</string>
+        <string>X-enrollment-site: london</string>
+        <string>X-enrollment-salgroup: 36</string>
     </array>
 </dict>
 ```
